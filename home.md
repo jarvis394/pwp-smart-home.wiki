@@ -1,9 +1,8 @@
-|**Programmable Web Project** <br/>   *Spring 2024*||
+|**Programmable Web Project** <br/>   *Spring 2026*||
 |:--------------------------------------: |:----| 
 |**Group Number**|     |                        
-|**Project title** |    |                       
-|Author 1 name|         |                 
-|Author 2 name|         |                
-|Author 3 name|         |                   
-|Author 4 name|         |                               
-|Evaluation mode |      |                   
+|**Project title** |**Smart Home**|                       
+|Author 1 name|Vladislav Ekushev|                 
+|Author 2 name|Jessica Suarez Cribillero|                
+|Author 3 name|Ibrahim Odetunde|                   
+|Evaluation mode |      |
