@@ -3,6 +3,8 @@
 
 :bangbang:&nbsp;&nbsp;**This chapter should be completed by final deadline** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
 
+**Each student should complete one different reflection section**
+
 ---
 <details>
 <summary>
@@ -16,10 +18,12 @@ In this section we would like that you reflect about the work you have done duri
 	<li>Reflect about own learning</li>
 	<li>Feedback on course instruction</li>
 </ul>
+Reflection is individual, so each student must fill his/her own reflection section. 
 
 </bloquote>
 
 </details>
+
 
 ---
 
@@ -38,6 +42,14 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 # Analysis and reflection
 
+## Student name
+---
+
+
+
+:pencil2: *Write the name of the student that wrote this section*
+
+---
 ## Future Work
 <details>
 <summary>
@@ -76,6 +88,7 @@ Discuss in this section the things that you would have done differently if you s
 
 
 :pencil2: *Write here your text*
+
 ---
 
 
@@ -116,13 +129,10 @@ Make sincere comments about the course. How this course could be improved? What 
 ---
 
 :pencil2: *Write here your text*
+
 ---
 
-## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+# Use of AI
+
+**AI is forbidden in this section**
+

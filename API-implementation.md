@@ -10,7 +10,7 @@
 </summary>
 
 <bloquote>
-In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. </strong>
+In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. Please, remember that the API should be use a Resource Oriented Architecture</strong>
 <h3>CHAPTER GOALS</h3>
 <ul>
 <li>Implement a RESTful API</li>
@@ -23,11 +23,11 @@ In this section you must implement a RESTful API. <strong>The minimum requiremen
 ---
 <details>
 <summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 20 points)</strong>
+:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 21 points)</strong>
 </summary>
 
 <bloquote>
-You can get a maximum of 20 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
+You can get a maximum of 21 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
 </bloquote>
 
 </details>
@@ -80,14 +80,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 			<li>How to setup the framework.</li>
 			<li>How to populate and setup the database.</li>
 			<li>How to setup (e.g. modifying any configuration files) and run your RESTful API.</li>
-			<li>The URL to access your API (usually <em>nameofapplication/api/version/</em>)=&gt; the path to your application.</li>
+			<li>The URL to access your API (usually <em>nameofapplication/api/version/</em>)=&gt; the path to your application. We mean the entry point, the main endpoint of your API.</li>
 		</ul>
 	</li>
 </ol>
 <em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
 
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
-&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
+&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
 
 </details>
@@ -144,7 +144,7 @@ In this section it is your responsibility that your API handles requests correct
 </summary>
 
 <bloquote>
-Explain briefly how your API meets REST principles. Focus specially in these three principles: <strong>Addressability, Uniform interface, Statelessness</strong>. Provide examples (e.g. how does each HTTP method work in your API). Note that Connectedness will be addressed in more depth in Deadline 4.
+Explain briefly how your API meets REST principles. Focus specially in presenting the 4 principles: <strong>Addressability, Uniform interface, Statelessness and Connectedness</strong>. Provide examples (e.g. how does each HTTP method work in your API). 
 </bloquote>
 
 </details>
@@ -162,7 +162,7 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 :bookmark_tabs:&nbsp;&nbsp;<strong>Details on extra features</strong>
 </summary>
 <bloquote>
-This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each.
+This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each. Please, note that you need to **document here** those aspects if you want to be graded. Is not enough to include them in the code. 
 </bloquote>
 
 </details>
@@ -235,7 +235,15 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-## Resources allocation
+# Use of AI
+
+---
+
+:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+
+---
+
+# Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
