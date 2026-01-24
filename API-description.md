@@ -93,7 +93,7 @@ The API permit users to control their smart home appliances (devices) from any l
 
 A user has a profile with their basic information and may have one or more homes/apartments in the system. Each home/apartment may have one or more rooms which contains basic information about the home/apartment for proper identification (for the user) such as the location (or alias) of the home/apartment. Each room in the apartment may have one or more smart devices installed. The devices installed contains information about the device such as the device category, device model and current state of the device. Users can control (Change the state) of the smart devices in any of their apartment's room at any time from anywhere and can read the device event log. The device event log contains historical information about the operations that has been performed on the device.
 
-![Diagram of concept relation]('uploads/PWP_DIAGRAM.png')
+![Diagram of Main concepts and relation](/uploads/PWP_DIAGRAM.png)
 
 
 ---
