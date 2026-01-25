@@ -60,7 +60,11 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The SmartHome REST API provides a centralized way to manage IoT devices and smart homes from any location. While this sounds large, the API focuses on three main things – managing homes, rooms and devices. It abstracts interactions with those and hides the complexities of underlying hardware communication by providing a clean RESTful interface that allows external applications to interact with home automation. The API acts as the primary gateway for user interactions, letting them register new devices, retrieve device lists, and change their states (e.g., turning a smart bulb on and off). Additionally, it supports user-specific preferences, such as marking frequently used devices as "favorites" for quick access. Devices live inside Rooms, which in turn exist in Homes; this makes it possible for a user to have multiple locations under the SmartHome control. All operations are authenticated, ensuring that only authorized users can access or control their specific set of devices. For now, SmartHome does not collect history data or show energy distribution (water usage, electricity, etc.), it only focuses on managing devices. And it makes it easier with a thoughtful type schema definition for them – base device schema can be extended with many capabilities (on/off, RGB, temp., video_stream, etc.) and the client only needs to support each type of those capabilities rather than support a never ending list of devices.
+
+SmartHome API belongs within a larger smart home ecosystem, acting as a bridge between client apps and the hardware layer. It uses an external Device Protocol Gateway that would handle low-level hardware signals (Zigbee/Matter protocols) and an Event Log system that would be responsible for pushing critical notifications to users when sensors detect some anomalies.
+
+![Diagram of the architecture](uploads/architecture_schema.png)
 
 ---
 
@@ -134,9 +138,44 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
+SmartHome API was heavily inspired by Yandex API for its smart homes with smart assistant Alice: https://yandex.ru/dev/dialogs/smart-home/doc/en/reference/resources
 
+Its logic drives from the basic idea that device manufacturer only needs to support the open device management protocol and develop a "skill" for the device (like turning it on/off).
 
-:pencil2: *Write your text here*
+![Diagram of Main concepts and relation](uploads/smart-home-scheme.svg)
+
+Next, Yandex Smart Home will talk to the device by a pure REST API (in v1), consisting of 5 handles:
+
+|Method|Resource|Description|
+|---|---|---|
+|HEAD|`/v1.0/`|Checking the provider's Endpoint URL availability|
+|POST|`/v1.0/user/unlink`|Notification of unlinked accounts (device unlink)|
+|GET|`/v1.0/user/devices`|Information about user's devices|
+|POST|`/v1.0/user/devices/query`|Information about the states of user devices|
+|POST|`/v1.0/user/devices/action`|Change device state|
+
+In v2, API is implemented via JSON-RPC -- only available with Yandex Cloud Functions.
+
+|Method|Description|
+|---|---|
+|`unlink`|Notification of unlinked accounts (device unlink)|
+|`discovery`|Information about user's devices|
+|`query`|Information about the states of user devices|
+|`action`|Change device state|
+
+Afterwards, Yandex has an API for user applications, which allows developers to create custom clients for Yandex Smart Home systems. It allows managing homes, rooms and linked devices, as well as managing specific devices' skills (capabilities) and scenarios. This API in v1 looks like a CRUD REST system, here are some routes it exposes:
+
+|Method|Resource|Description|
+|---|---|---|
+|DELETE|`v1.0/devices/{device_id}`|Deletes user's device|
+|POST|`v1.0/user/info`|Request for getting full information about the entities of the user's smart home|
+|POST|`v1.0/scenarios/{scenario_id}/actions`|Runs a user scenario using the scenario ID passed|
+
+...and more (https://yandex.ru/dev/dialogs/smart-home/doc/en/concepts/platform-protocol).
+
+Yandex Smart Home API is utilized by its official app – Home with Alice (https://alice.yandex.ru/smart-home)
+
+It uses the API internally to manage the smart home. It authorizes the user through Yandex's OAuth2 and then, after obtaining a token with required scopes, sends requests to the API to follow users command. It transforms boring capabilities (like turning on/off a lamp) to fast and beautiful experiences inside the app.
 
 ---
 
@@ -153,7 +192,5 @@ The purpose of this task is to get more familiar with what an API is. This will 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Wrote the "Main Concepts and Relations" section|Ibrahim Odetunde|2hrs| 
-|||| 
-|||| 
-|||| 
+|Wrote the first section ("Overview") and the last ("Related work")|Vladislav Ekushev|1hr| 
 |||| 
