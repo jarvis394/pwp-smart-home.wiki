@@ -102,23 +102,34 @@ A user has a profile with their basic information and may have one or more homes
 
 ---
 
-## API consumers
+## API uses
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
 <bloquote>
-Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
+Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality.
 </bloquote>
 
 </details>
 
 ---
 
-:pencil2: *Write your text here*
 
+#### Description:
 
+The smart home API uses a **Microservice Message Pattern** architecture. It uses command-based patterns like *"toggle on / toggle off"* to change device states, while also following Yandex's approach of *"capabilities.onoff"* to check for valid state changes. A main use of this API is the *"Data Abstraction"* serialized complex data into an *"IDevice"* interface, and only getting relevant info such as id, userid, capabilities, state, type and so on. This microservice only focuses on the *Device Resource*, and other high-level organizational logic like "Homes" and "Rooms" are handled by external components. Specific endpoints like *"getDevices"* and *"getFavoriteDevices"*  are used to send a JSON list of all available devices of the Smart Home, based on the *"userId"*.
+
+#### Use cases:
+
+A human that owns one (or more apartments) wants to turn on all the lights simultaneously. The client opens the application, which sends an API request to the *"getDevices"* endpoint and filters the results by *"DeviceType.light_bulb"*. When the user hits the toggle button, the client sens a *"toggleOnOffDevice"* command, which now turns all the lights of the room on. The client application is in charge to handle the *"debounce  time"* to avoid causing backend flooding. In the case of *"Machine-To-Machine"* use, this talks directly to the Devices microservice and sends a JSON payload with the *"userId"*. The service then fetches a serialized list of device capabilities, achieving a pure system-to-system exchange.
+
+|Component|Type|API Focus|
+|---|---|---|
+|SmartHomeWeb|Human Client|UI/UX, Local Filtering, State Visualization|
+|Devices Service|M2M Service|CRUD, DB, Permission Logic|
+|Yandex Adapter|M2M Service|Cloud sync|
 
 ## Related work
 <details>
@@ -193,4 +204,4 @@ It uses the API internally to manage the smart home. It authorizes the user thro
 |:------: |:----------:|:----------------:|
 |Wrote the "Main Concepts and Relations" section|Ibrahim Odetunde|2hrs| 
 |Wrote the first section ("Overview") and the last ("Related work")|Vladislav Ekushev|1hr| 
-|||| 
+|Wrote "API uses" and usecase descriptions|Jessica Suárez|1hr| 
