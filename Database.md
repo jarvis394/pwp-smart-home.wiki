@@ -138,7 +138,8 @@ The Scenario table stores the basic information about the different kinds of act
 
 
 
-![Diagram of Model and relation](uploads/PWP_DIAGRAM_MODEL.jpg)
+![Entity Relationship Diagram](uploads/PWP_DIAGRAM_MODEL.jpg)
+Fig 1: Entity Relationship Diagram
 
 ---
 
