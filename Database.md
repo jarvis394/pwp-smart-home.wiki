@@ -82,7 +82,7 @@ The User table stores the basic information about the user of the Smart Home API
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Primary key, not null|Uniquely Identifies a User|Unique, Auto Increment| Referenced by Apartment.ownerid & scenerio.userId|
+|id|Integer|Primary key, not null|Uniquely Identifies a User|Unique, Auto Increment| Referenced by Apartment.ownerid & scenario.userId|
 |email|String|not null|Email address of the User|Unique|NONE| 
 |password|String|not null|Password to be used for authentication on the client side|default|NONE| 
 |firstName|String|not null|The First Name of the User|default|NONE| 
@@ -97,7 +97,7 @@ The Apartment table stores the basic information about a user's apartment. A Use
 |id|Integer|Primary key, not null|Uniquely Identifies a User's Apartment|Unique, Auto Increment| Referenced by Room.apartmentId|
 |name|String|not null|Name, alias or label of the apartment|default|NONE| 
 |location|String|not null|The apartment's location|default|NONE| 
-|ownerId|Integer|not null|The User ID of the apartment's owner|default|Foreign Key to User.id| 
+|userId|Integer|not null|The User ID of the apartment's owner|default|Foreign Key to User.id| 
 
 
 <h4>Table 3: Room</h4>
@@ -126,14 +126,14 @@ The Device table stores the basic information about a device in a user's apartme
 
 
 <h4>Table 5: Scenario</h4>
-The Scenario table stores the basic information about the different kinds of preset scenario of devices can perform which can be triggered manually or automatically
+The Scenario table stores the basic information about the different kinds of actions different devices can perform to depict a scenario which can be triggered manually or automatically
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |id|Integer|Primary key, not null|Uniquely Identifies a User's Apartment|Unique, Auto Increment| NONE|
 |name|String|not null|Name, alias or label of the scenario|default|NONE| 
 |IsActive|boolean|not null|A true or false value to check if the scenario is in use or not|default|NONE| 
-|actions|json|not null|The actions that can be performed on a device to depict a scenerio|default|NONE| 
+|actions|json|not null|The actions that can be performed on devices to depict a certain scenario|default|NONE| 
 |userId|Integer|not null|The identifier of the user who owns the preset scenario|default|Foreign Key to User.id| 
 
 
