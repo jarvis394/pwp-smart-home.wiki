@@ -188,7 +188,7 @@ The Scenario table stores the basic information about the different kinds of act
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Worked on Database Design|Ibrahim Odetunde|2hrs| 
-|||| 
+|Worked on Database Design and Diagram|Jessica Suárez|2hrs| 
 |||| 
 |||| 
 |||| 
