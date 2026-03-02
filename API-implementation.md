@@ -56,9 +56,25 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
-
+| Users | /api/auth/register | Register a new user | POST | Yes |
+| User Login | /api/auth/login | Login and get a JWT token | POST | Yes |
+| User Token Refresh | /api/auth/refresh | Refresh JWT access token | GET | Yes |
+| User Profile | /api/user | Authenticates user profile | GET | Yes |
+| User Update | /api/user/update | Updates user information | POST | Yes |
+| User Avatar | /api/user/uploadAvatar | Uploads user avatar image | POST | Yes |
+| Apartments | /api/apartments | List and create apartments | GET, POST | Yes |
+| Apartment | /api/apartments/{id} | Get, update and delete an specific apartment | GET, PUT, DELETE | Yes |
+| Rooms | /api/rooms/apartment/{apartmentId} | Lists rooms in an apartment | GET | Yes |
+| Room | /api/rooms/{id} | Get, update and delete an specific room | GET, PUT, DELETE | Yes |
+| Create Room | /api/rooms | Creates new room | POST | Yes |
+| Devices | /api/devices | List and add new devices | GET, POST | Yes |
+| Favorite Devices | /api/devices/favorites | List favorite devices | GET | Yes |
+| Devices Favorite Toggle | /api/devices/{id}/favorite | Toggle device favorite status | GET | Yes |
+| Devices Toggle On/Off | /api/devices/{id}/onOff/toggle | Toggle device on/off state | GET | Yes |
+| Delete Device | /api/devices/{id}/delete | Delete an specific device | GET | Yes |
+| Scenarios | /api/scenarios | List and create scenarios | GET, POST | Yes |
+| Scenario | /api/scenarios/{id} | Get, update or delete an scenario | GET, PULL, DELETE | Yes |
+| Scenario Toggle | /api/scenarios/{id}/toggle | Toggle scenario active state | GET | Yes |
 ---
 
 ## Basic implementation
@@ -197,8 +213,7 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
-
+This API design implements class-validators across all DTO (Data Transfer Objects) classes to verify request bodies. The validators *@IsString()* and *@IsNotEmpty()* are used along all the string fields to obtain valid objects and restrict null inputs. In case of optional input, the validators *@IsString()* and *@IsOptional()* indicate that the fields are not mandatory. For the Scenario DTO's, the validator *@IsObject()* ensures that only JSON objects are accepted. For the email field, the validator *@IsEmail()* verifies the input format. The use of class validators guaranteed that bad requests get a 400 Bad Request status before reaching the service layer.
 ---
 
 ### Caching
@@ -231,8 +246,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
-
+This application implements JWT (JSON Web Token) based authentication, which requires all endpoints to have a valid token in the authorization header. This is obtained when a user logs in using *"/api/auth/login"* . The token encodes the user's ID and email address, and then expires after a certain period. A refresh token is implemented to allow user to get new access tokens without logging in again. All of the application endpoints for Apartments, Rooms, Scenarios and Devices implement JwtAuthGuard, which enforces that only authenticated users can access or modify these resources. In the case of */api/apartments*, an owner obtains a list of the apartments that they own. For  deleting an apartment, as seen in */api/apartments/{id}*, this option is restricted only to the owner of said apartment. Authentication endpoints are of public access by design, as they are used to obtain credentials to access the application.
 ---
 
 # Use of AI
