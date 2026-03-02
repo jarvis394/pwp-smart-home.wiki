@@ -255,7 +255,7 @@ This application implements JWT (JSON Web Token) based authentication, which req
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Worked on Wiki & part of the API testing|Ibrahim Odetunde|4hrs| 
-|||| 
+|Implemented caching and fixed some flaky tests|Vladislav Ekushev|6hrs| 
 |||| 
 |||| 
 
