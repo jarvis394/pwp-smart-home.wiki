@@ -222,7 +222,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+Caching is done with cache-manager and keyv library, which both have integration with NestJS. All GET methods have their contents cached. Keys for the cache include user ID so other users cannot accidentally get other users data. Cache's TTL is unlimited as usually there are no rapid changes in the system. Cache for the key invalidates in every POST request.
 
 ---
 
