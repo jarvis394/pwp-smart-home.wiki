@@ -52,29 +52,15 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-| Users | /api/auth/register | Register a new user | POST | Yes |
-| User Login | /api/auth/login | Login and get a JWT token | POST | Yes |
-| User Token Refresh | /api/auth/refresh | Refresh JWT access token | GET | Yes |
-| User Profile | /api/user | Authenticates user profile | GET | Yes |
-| User Update | /api/user/update | Updates user information | POST | Yes |
-| User Avatar | /api/user/uploadAvatar | Uploads user avatar image | POST | Yes |
-| Apartments | /api/apartments | List and create apartments | GET, POST | Yes |
-| Apartment | /api/apartments/{id} | Get, update and delete an specific apartment | GET, PUT, DELETE | Yes |
-| Rooms | /api/rooms/apartment/{apartmentId} | Lists rooms in an apartment | GET | Yes |
-| Room | /api/rooms/{id} | Get, update and delete an specific room | GET, PUT, DELETE | Yes |
-| Create Room | /api/rooms | Creates new room | POST | Yes |
-| Devices | /api/devices | List and add new devices | GET, POST | Yes |
-| Favorite Devices | /api/devices/favorites | List favorite devices | GET | Yes |
-| Devices Favorite Toggle | /api/devices/{id}/favorite | Toggle device favorite status | GET | Yes |
-| Devices Toggle On/Off | /api/devices/{id}/onOff/toggle | Toggle device on/off state | GET | Yes |
-| Delete Device | /api/devices/{id}/delete | Delete an specific device | GET | Yes |
-| Scenarios | /api/scenarios | List and create scenarios | GET, POST | Yes |
-| Scenario | /api/scenarios/{id} | Get, update or delete an scenario | GET, PULL, DELETE | Yes |
-| Scenario Toggle | /api/scenarios/{id}/toggle | Toggle scenario active state | GET | Yes |
+|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented | Class name |
+|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|:-----------:|
+| Authentication | /api/auth/ | Handles user authentication which includes user registration, user login, logout, generating authentication and refresh tokens | <ul><li>POST <code>/api/auth/register</code><li> POST <code>/api/auth/login</code> <li> GET <code>/api/auth/refresh</code><li> GET <code>/api/auth/logout</code> </ul> | Yes | AuthController |
+| User | /api/user/ | Handles User profile, and updates to user information and Avatar | <ul><li>GET <code>/api/user/</code><li> POST <code>/api/user/update</code> <li> POST <code>/api/user/uploadAvatar</code></ul> | Yes | UserController |
+| Apartment | /api/apartments/ | Handles the management of user apartments such as creating, updating, deleting and listing apartments | <ul><li>GET, POST <code>/api/apartments</code><li> GET, PUT, DELETE <code>/api/apartments/{id}</code> </ul> | Yes | ApartmentsController |
+| Rooms | /api/rooms/ | Handles the management of rooms in an apartments such as creating, updating, deleting and listing rooms | <ul><li>GET <code>/api/rooms/apartment/{apartmentId}</code><li> GET, PUT, DELETE <code>/api/rooms/{id}</code><li> POST <code>/api/rooms</code> </ul> | Yes | RoomsController |
+| Devices | /api/devices | Handles the management of devices in an room such as creating, updating, deleting, listing and toggling devices on and off | <ul><li>POST <code>/api/devices/add</code><li> GET <code>/api/devices</code><li> GET <code>/api/devices/favorites</code><li> GET <code>/api/devices/{id}/favorite</code><li> GET <code>/api/devices/{id}/onOff/toggle</code><li> GET <code>/api/devices/{id}/delete</code> </ul> | Yes | DevicesController |
+| Scenarios | /api/scenarios | Handles device scenario operations such as listing, creating, updating and deleting device scenerios | <ul><li>GET, POST <code>/api/scenarios</code><li> GET, PUT, DELETE <code>/api/scenarios/{id}</code><li> GET <code>/api/scenarios/{id}/toggle</code> </ul> | Yes | ScenariosController |
 ---
 
 ## Basic implementation
@@ -148,7 +134,7 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+With the functional tests, we were able to fix issues with incorrect HTTP methods which caused some errors such as 404 and 401 errors even though they were supposed to be valid with either 200 or 201 reponse code.  
 
 ---
 
@@ -167,7 +153,13 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: *Write your text here*
+The Smart Home API meets the following REST principles:
+<ul>
+<li> Addressability: Each of the resources in the smart home API is exposed using its URI making each resource addressable. Although, due to user privacy and the nature of the system, the URI can not be directly acessed without a JSON Web Token (JWT), hence a client will need to access the unique URI along with the access token in the header.<br/>For Example: The Authentication Resource(<code>/api/auth</code>) Sending a POST method to the URI<code>/api/auth/register</code> creates a user account and generates an access token for the user to authenticate them while using the Smart API and a refresh token to get new access token when the previously generated access token expires. Similarly, with the apartment resource <code>/api/apartments</code>, sending a GET method to the URI along with the access token displays all apartments and sending a POST method with access token creates a new apartment</li>
+<li>Uniform Interface: The Smart Home API uses the standard uniform interface  provided by HTTP to act over all the resources. The resources use the same methods with the same meanings. These are: <br/>GET: retrieve resources<br/>POST: Create resources<br/>PUT: Update resources<br/>DELETE: Remove resources.<br/><br/>For Example: GET <code>/api/devices</code> retrieves a list of user device, POST <code>/api/devices/add</code> Create a new device, PUT or DELETE method for <code>/api/scenarios/{id}</code> updates or deletes a scenario with replacing <code>{id}</code> with the scenario id </li>
+<li>Statelessness: The Smart Home API is stateless because every HTTP request happens in complete isolation. Authentication is handled by the JWT token in each request, the server validates this token and the request is processed independently. The server does not store any session data neither cookie at any stage. </li>
+<li>Connectedness: The resources are connected by relations, for example, the system reflects heirarchichal relationship between users and their smart home entities. apartment resource is connected to the room resource, room is connected to device resource and device resource is connected to scenarios resource which are all associated with a specific authenticated user. For instance GET <code>/api/rooms/apartment/{apartmentId}</code> shows connectivity by enabling users to view all the rooms in an apartment. The resources lacks hypermedia part because it is outside the scope of this project. </li>
+</ul>
 
 ---
 
@@ -196,7 +188,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+The Smart Home API does not make use of URL converters specifically because all the "ID" (Identifiers) that are used in the system are treated as string and not integer therefore no explicit numeric URL convereters were necessary.
 
 ---
 
@@ -262,7 +254,7 @@ This application implements JWT (JSON Web Token) based authentication, which req
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|Worked on Wiki & part of the API testing|Ibrahim Odetunde|4hrs| 
 |||| 
 |||| 
 |||| 
