@@ -68,7 +68,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+https://github.com/jarvis394/pwp-smart-home/blob/main/api.yaml
 
 
 ---
@@ -95,7 +95,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-:pencil2: *Add your diagram here*
+![Diagram of the architecture](uploads/Architecture-dep.png)
 
 ---
 
@@ -115,7 +115,14 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-:pencil2: *Add your text here*
+#### Components used to deploy
+* **Cloudflare:** Cloudflare acts as a Cloud Edge, content delivery network(CDN), DNS manager and provides SSL/TLS certificate to deliver secure data packets between the client and the server. It also secures the home server from DDoS attack and manages caching. Alternatives to this is AWS cloudfront and Google cloud CDN
+* **Home Server:** This is the server hosting both Docker and Traefik. It provides the environment to run the container and is being treated as a Private Cloud Node. It is necessary because it is where the application and database resides. Alternative is CSC Rahti
+* **Traefik:** Traefik is a reverse proxy and load balancer. It routes incoming requests to the correct Docker container. It is necassary for routing requests on the server as there can be several services  on a server and it makes sure the requests are taken to the correct service. Alternatives to this includes Nginx.
+* **Docker:** This is a containerized platform that run the API in isolated environment. It is necessary because it simplifies deployment and ensure consistency. Docker daemon is also used for monitor and control as restart is set to 'always' in docker-compose.yml. Alternatives include Kubernetes.
+* **Node.js runtime:** This is a built in asynchronos evet-driven rntime. It is necessary to handle HTTP requests directly via its standard library and comes with nodejs unlike python that requires WSGI server like Gunicorn.
+* **API service:** This is a part of the internal Docker network. It is the application that serves API endpoints. It is necessary because it is the logic of the system.
+* **PostgreSQL:** This is the data management system of the API. It resides inside the container along with the API service. It is necessary because it manages the data of the application. Alternatives includes SQlite, MySQL, SQLAlchemy, MongoDB etc
 
 ---
 
@@ -164,7 +171,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|Worked on Wiki, architecture diagram and worked on API documentation with Jessica|Ibrahim Odetunde|5hrs| 
 |||| 
 |||| 
 |||| 
