@@ -66,9 +66,11 @@ For all resources you must cover:
 </details>
 
 ---
+#### Documentation urls
 
+* https://api-pwp.yekushev.dev/api/
+* https://github.com/jarvis394/pwp-smart-home/blob/main/api.yaml
 
-https://github.com/jarvis394/pwp-smart-home/blob/main/api.yaml
 
 
 ---
