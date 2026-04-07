@@ -175,5 +175,5 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 |:------: |:----------:|:----------------:|
 |Worked on Wiki, architecture diagram and worked on API documentation with Jessica|Ibrahim Odetunde|6hrs| 
 |DTO's refactoring and API documentation with Ibrahim| Jessica Suárez|6 hrs| 
-|||| 
+|Docker deployment, refining API documentation|Vladislav Ekushev|6hrs| 
 |||| 
