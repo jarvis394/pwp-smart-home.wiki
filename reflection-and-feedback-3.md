@@ -45,9 +45,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ## Student name
 ---
 
-
-
-:pencil2: *Write the name of the student that wrote this section*
+Vladislav Ekushev
 
 ---
 ## Future Work
@@ -65,9 +63,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-
-
-:pencil2: *Write here your text*
+I think that the next logical step for the project is to implement a link to real devices via Matter/MQTT/etc. It would look like just another service in the code and we made everything to make the transition easy. With a real integration, I can, for example, control lighting in my smart home using Aquara Hub and Aquara devices.
 
 ---
 
@@ -86,8 +82,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+Probably the biggest decision for us was to use Nest.JS and TypeScript language overall instead of Python and its ecosystem. Now, I would look more into using it for this specific course – I was the one to push for the more familiar language for me. Although using one language for frontend and backend is highly beneficial (at least for API types), writing in Python would give us more experience and "a challenge".
 
 ---
 
@@ -108,7 +103,8 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The most significant difficulty we encountered was designing a consistent API structure that properly follows principles from the course.
+
 
 ---
 
