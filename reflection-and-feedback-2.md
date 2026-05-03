@@ -46,8 +46,9 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ---
 
 
-
 Jessica Suárez Cribillero
+
+
 ---
 ## Future Work
 <details>
@@ -106,6 +107,7 @@ Comment where you encountered the main difficulties while doing your project wor
 ---
 
 The first meetings were light and breezy. We met the deadlines, cooperate and everything seemed to be alright. After deadline 4 and onwards everything started to change. In particular, since our application has so many dependencies the test coverage (Deadline 3) was quite limited. Deadline 4 was still maneagable since our team had a good stack and we reached the deadline with no issues. Deadline 5 was the kicker, since we had the client but had to discuss how to implement the auxiliary service + do the changes based on the meeting with Iván.
+
 ---
 
 ## Comments about the course
