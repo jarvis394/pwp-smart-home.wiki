@@ -47,7 +47,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 
 
-:pencil2: *Write the name of the student that wrote this section*
+Ibrahim Odetunde
 
 ---
 ## Future Work
@@ -66,8 +66,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 ---
 
 
+With future work, Internet of things can be integrated. The use of sensors to automate things instead of manuually setting up scenarios. For example, the temperature ouutside is -5 degree, a sensor sends this reading to the app and it atomatically increases the heat level in the apartment. 
 
-:pencil2: *Write here your text*
+In summary, integrating internet of things will move this project to the next level :-)
 
 ---
 
@@ -87,7 +88,9 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+* Try to work to the strength of each team member. 
+* Reduce the number of dependencies the API uses. Keep things simple
+* Go with the option of meeting with the teachers after each deadline rather than mid and final meeting. Gives enough time to correct past mistakes rather than do a single mid meeting and you have a lot of  fixes to do.
 
 ---
 
@@ -108,7 +111,11 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The main difficulties I encountered has to do with the programming language selected by the group. I never had prior experience with Node.js. I've had with Python and would have preffered going with python. 
+
+This project work requires a lot of dependencies unlike with python where all you need is to install the required packages and viola, everything runs and work fine in your local machine. With this, it's a lot of process getting it to run on your machine and might not be simple to setup for people that does not have technical abilities. Hence, the need for an indept installation guideline is
+
+Additionally, maybe we should have kept the project simple and not include some resources since it is a course project? More resources requires more time to develop and test 
 
 ---
 
@@ -128,7 +135,8 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+The exercises really helped with the project work, general knowledge and good practices of programmable web projects. What could be changed? Sincerely, the points allocated to being physically present at the lab for the exercises. What happens if you understand the materials and not need to be physically present at the lab? Then you have two choices, either go to the lab to do nothing so as to get the extra point or suffer not getting any point because you understand what was explained on lovelace exercise page giving the fact that a single point can change your final grade from a previous grade to the next grade.
+
 
 ---
 
