@@ -47,8 +47,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 
 
-:pencil2: *Write the name of the student that wrote this section*
-
+Jessica Suárez Cribillero
 ---
 ## Future Work
 <details>
@@ -65,9 +64,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-
-
-:pencil2: *Write here your text*
+Since the test scores were so low, one thing the app could benefit from is more in-depth test scenarios, like service mocking for RabbitMQ. Another neat feature could be scenarios suggestions based on user pattern recognition. Like if a user triggers the light every night at around 11 pm, then this settings could be suggested for the user.
 
 ---
 
@@ -87,7 +84,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+Make sure to check with everyone's schedules and check out possible bottlenecks, in particular a month before the course ends, which is usually when the hardest topics are addressed. Another thing I see myself doing differently is taking weekly meetings instead of half meetings. The topics do get heavier towards the end so meeting frequently would've been an adequate choice. Our main dilemma was decding if we were using Python for the backend or not. This would've been more familiar, but then it is very common to use only one language for frontend and backend, and this is what we did at the end.
 
 ---
 
@@ -108,8 +105,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
-
+The first meetings were light and breezy. We met the deadlines, cooperate and everything seemed to be alright. After deadline 4 and onwards everything started to change. In particular, since our application has so many dependencies the test coverage (Deadline 3) was quite limited. Deadline 4 was still maneagable since our team had a good stack and we reached the deadline with no issues. Deadline 5 was the kicker, since we had the client but had to discuss how to implement the auxiliary service + do the changes based on the meeting with Iván.
 ---
 
 ## Comments about the course
@@ -128,7 +124,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+I have no further comments on the course implementation, I enjoyed doing the exercises and had some exchange thoughts with fellow classmates when we got stuck. The discord group has been of help whenever I got stuck, and the teachers were always nice and gave us very detailed feedback during the meeting, which helped our project to improve.
 
 ---
 
