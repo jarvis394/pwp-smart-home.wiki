@@ -121,15 +121,21 @@ Describe at least one client and one service that could use your Web API. You mu
 
 The smart home API uses a **Microservice Message Pattern** architecture. It uses command-based patterns like *"toggle on / toggle off"* to change device states, while also following Yandex's approach of *"capabilities.onoff"* to check for valid state changes. A main use of this API is the *"Data Abstraction"* serialized complex data into an *"IDevice"* interface, and only getting relevant info such as id, userid, capabilities, state, type and so on. This microservice only focuses on the *Device Resource*, and other high-level organizational logic like "Homes" and "Rooms" are handled by external components. Specific endpoints like *"getDevices"* and *"getFavoriteDevices"*  are used to send a JSON list of all available devices of the Smart Home, based on the *"userId"*.
 
-#### Use cases:
+#### Client Use Case (MyHome)
+MyHome is a mobile application for end user that provides a visual interface for everyday management and operation of devices in different user homes.
 
-A human that owns one (or more apartments) wants to turn on all the lights simultaneously. The client opens the application, which sends an API request to the *"getDevices"* endpoint and filters the results by *"DeviceType.light_bulb"*. When the user hits the toggle button, the client sens a *"toggleOnOffDevice"* command, which now turns all the lights of the room on. The client application is in charge to handle the *"debounce  time"* to avoid causing backend flooding. In the case of *"Machine-To-Machine"* use, this talks directly to the Devices microservice and sends a JSON payload with the *"userId"*. The service then fetches a serialized list of device capabilities, achieving a pure system-to-system exchange.
+*How it uses the Smart Home Web API*
+* Authentication: The app uses JWT to get bearer token to use the Web API.
+* Dynamic User Interface: Once logged in, the app calls some GET methods to load all the user's apartments, rooms and devices in each room.
+* Device interaction: For a user to add a new device in a room, it will be added by sending a POST method to an endpoint. When a user wants to interract with a device, for example a user clicks on a light switch icon in a room (for example, living room), the app sends a PUT command to the device state to switch off or on the light and to delete the device, the DELETE method is sent to an endpoint with the device ID.
 
-|Component|Type|API Focus|
-|---|---|---|
-|SmartHomeWeb|Human Client|UI/UX, Local Filtering, State Visualization|
-|Devices Service|M2M Service|CRUD, DB, Permission Logic|
-|Yandex Adapter|M2M Service|Cloud sync|
+
+#### Service Use Case (NightWatch)
+NightWatch is an automated background service that schedule routines without human intervention.
+
+*How it uses the Smart Home Web API*
+* Routine execution: The service manages scenarios. At a particular time, say 11pm, it identifies a "sleep" scenario and calls a GET scenario method to execute all actions in that "sleep" scenario
+* Device Discovery & Audit: The service periodically calls GET devices to get a full list of devices across all apartments for auditing purposes.
 
 ## Related work
 <details>
@@ -148,7 +154,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 </details>
 
 ---
-
+### Yandex API
 SmartHome API was heavily inspired by Yandex API for its smart homes with smart assistant Alice: https://yandex.ru/dev/dialogs/smart-home/doc/en/reference/resources
 
 Its logic drives from the basic idea that device manufacturer only needs to support the open device management protocol and develop a "skill" for the device (like turning it on/off).
@@ -188,6 +194,38 @@ Yandex Smart Home API is utilized by its official app – Home with Alice (https
 
 It uses the API internally to manage the smart home. It authorizes the user through Yandex's OAuth2 and then, after obtaining a token with required scopes, sends requests to the API to follow users command. It transforms boring capabilities (like turning on/off a lamp) to fast and beautiful experiences inside the app.
 
+### Homey API
+
+#### Homey Web API
+The Homey Web API is the primary  interface for external applications to communicate with Homey Pro and Homey Cloud. Homey acts as a central hub that exposes its own API for clients to control user's home.
+
+Documentation: (https://athombv.github.io/node-homey-api/)
+
+#### Functionality
+The Homey Web API provides control over the smart home system through several managers. It's core functionality includes:
+* Device Control: This includes the management of device capabilities for example, dimming a light
+* Automations (Flows): This is the aility to list trigger and modify "Flows"
+* User Management: This part of its functionality is abble to track who is at home managing uuser permissions.
+* Reports: This part of its functionality makes insights possible with the ability of accessing historical sensor data.
+* Real-time synchronization: Ability to utilize WebSockets to push state changes to clients instantly.
+
+#### API Classification
+The Homey Web API is classified primarily as a CRUD REST API but implemented the use of WebSockets for real-time synchronizations.
+For example:
+* Create: `POST /api/manager/flow/flow` is used to create a new automation login in the system
+* Read: `GET /api/manager/devices/device/{id}` is used to fetch the current state and meta data of a specific device by device id
+* Update: `PUT /api/manager/devices/device/{id}/capability/{capability_id}` changes the state of a device
+* Delete: `DELETE /api/manager/zones/zone/{id}` removes a room by id from the home system
+
+#### Client Example
+The official Homey Web App (https://my.homey.app) is an example of clients that uses the Homey Web API.
+
+*How It works*
+* Authentication: The app uses OAuth2 to obtain a bearer token and check the user's Homey Pro hubs via a cloud-discovery service.
+* State Loading: After launch, it performs some GET requests to the REST API to load the initial user interface
+* Command Execution: When a user clicks a button to perform any activity, the Web App sends PUT request to the specific device's capability.
+* Real-time updates: If a physical button is pressed in the house, the hub sends a message via WebSockets to the Web App which creates an events and update the device state on the app to make sure the physical device remains in sync with the app.
+
 ---
 
 # Use of AI
@@ -205,3 +243,4 @@ It uses the API internally to manage the smart home. It authorizes the user thro
 |Wrote the "Main Concepts and Relations" section|Ibrahim Odetunde|2hrs| 
 |Wrote the first section ("Overview") and the last ("Related work")|Vladislav Ekushev|1hr| 
 |Wrote "API uses" and usecase descriptions|Jessica Suárez|1hr| 
+|Based on First Meeting, Fixed the API uses section and Added Homey to related works |Ibrahim Odetunde|3hrs| 
