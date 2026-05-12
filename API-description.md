@@ -154,7 +154,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 </details>
 
 ---
-### Yandex API
+### 1. Yandex API
 SmartHome API was heavily inspired by Yandex API for its smart homes with smart assistant Alice: https://yandex.ru/dev/dialogs/smart-home/doc/en/reference/resources
 
 Its logic drives from the basic idea that device manufacturer only needs to support the open device management protocol and develop a "skill" for the device (like turning it on/off).
@@ -194,7 +194,7 @@ Yandex Smart Home API is utilized by its official app – Home with Alice (https
 
 It uses the API internally to manage the smart home. It authorizes the user through Yandex's OAuth2 and then, after obtaining a token with required scopes, sends requests to the API to follow users command. It transforms boring capabilities (like turning on/off a lamp) to fast and beautiful experiences inside the app.
 
-### Homey API
+### 2. Homey API
 
 #### Homey Web API
 The Homey Web API is the primary  interface for external applications to communicate with Homey Pro and Homey Cloud. Homey acts as a central hub that exposes its own API for clients to control user's home.
