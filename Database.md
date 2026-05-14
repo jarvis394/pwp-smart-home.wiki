@@ -77,68 +77,72 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-<h4>Table 1: User</h4>
+<h4>Table 1: Users</h4>
 The User table stores the basic information about the user of the Smart Home API.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Primary key, not null|Uniquely Identifies a User|Unique, Auto Increment| Referenced by Apartment.ownerid & scenario.userId|
+|id|String|Primary key, not null|Uniquely Identifies a User|Unique, Random UUID| Referenced by Apartment.user_id, scenario.user_id, device.user_id|
 |email|String|not null|Email address of the User|Unique|NONE| 
 |password|String|not null|Password to be used for authentication on the client side|default|NONE| 
-|firstName|String|not null|The First Name of the User|default|NONE| 
-|lastName|String|not null|The Last Name of the User|default|NONE| 
+|first_name|String|not null|The First Name of the User|default|NONE| 
+|last_name|String|NONE|The Last Name of the User|default|NONE| 
+|avatar_url|String|NONE|The url of the account user's avatar|default|NONE| 
+|refresh_token|String|NONE|JWT refresh token of the user|default|NONE| 
 
 
-<h4>Table 2: Apartment</h4>
+<h4>Table 2: Apartments</h4>
 The Apartment table stores the basic information about a user's apartment. A User can have one or more apartments
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Primary key, not null|Uniquely Identifies a User's Apartment|Unique, Auto Increment| Referenced by Room.apartmentId|
+|id|String|Primary key, not null|Uniquely Identifies a User's Apartment|Unique, Random UUID| Referenced by Room.apartment_id|
 |name|String|not null|Name, alias or label of the apartment|default|NONE| 
 |location|String|not null|The apartment's location|default|NONE| 
-|userId|Integer|not null|The User ID of the apartment's owner|default|Foreign Key to User.id| 
+|user_id|String|not null|The User ID of the apartment's owner|default|Foreign Key to User.id| 
 
 
-<h4>Table 3: Room</h4>
+<h4>Table 3: Rooms</h4>
 The Room table stores the basic information about a room in a user's apartment. An Apartment can have one or more rooms
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Primary key, not null|Uniquely Identifies a room in an Apartment|Unique, Auto Increment| Referenced by Device.roomId|
+|id|String|Primary key, not null|Uniquely Identifies a room in an Apartment|Unique, Random UUID| Referenced by Device.room_id|
 |name|String|not null|Name, alias or label of the room|default|NONE| 
-|apartmentId|Integer|not null|The identifier of the apartment the room is in |default|Foreign Key to Apartment.id| 
+|location|String|not null|The room's location. For example, First floor|default|NONE| 
+|apartment_id|String|not null|The identifier of the apartment the room is in |default|Foreign Key to Apartment.id| 
 
 
-<h4>Table 4: Device</h4>
+<h4>Table 4: Devices</h4>
 The Device table stores the basic information about a device in a user's apartment. A room in an apartment can have one or more devices
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Primary key, not null|Uniquely Identifies a device|Unique, Auto Increment| Referenced by Scenario.deviceid|
+|id|String|Primary key, not null|Uniquely Identifies a device|Unique, Random UUID| Referenced by Scenario.deviceid|
 |name|String|not null|The device name/manufacturer|default|NONE| 
-|model|String|not null|The device manufacturer's model|default|NONE| 
-|type|enum|not null|The type of the device for e.g Air conditioner, Lamp|default|NONE| 
+|model|String|NONE|The device manufacturer's model|default|NONE| 
+|type|String|not null|The type of the device for e.g Air conditioner, Lamp|default|NONE| 
 |favorite|boolean|not null|A true or false value to check if the device is user's favorite or not|default|NONE| 
-|capabilities|json|not null|Name, alias or label of the room|default|NONE| 
-|state|json|not null|The operation being performed by a device|default|NONE| 
-|roomId|Integer|not null|The identifier of the room the device is in |default|Foreign Key to Room.id| 
+|capabilities|json|not null|This shows what the device can do and what their current value is|default|NONE| 
+|state|json|not null|This represents the connection status of the device|default|NONE| 
+|user_id|String|not null|The identifier of the device owner |default|Foreign Key to User.id| 
+|room_id|String|NONE|The identifier of the room the device is in |default|Foreign Key to Room.id| 
 
 
-<h4>Table 5: Scenario</h4>
+<h4>Table 5: Scenarios</h4>
 The Scenario table stores the basic information about the different kinds of actions different devices can perform to depict a scenario which can be triggered manually or automatically
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Primary key, not null|Uniquely Identifies a User's Apartment|Unique, Auto Increment| NONE|
+|id|String|Primary key, not null|Uniquely Identifies a User's Apartment|Unique, Auto Increment| NONE|
 |name|String|not null|Name, alias or label of the scenario|default|NONE| 
-|IsActive|boolean|not null|A true or false value to check if the scenario is in use or not|default|NONE| 
+|is_active|boolean|not null|A true or false value to check if the scenario is in use or not|default|NONE| 
 |actions|json|not null|The actions that can be performed on devices to depict a certain scenario|default|NONE| 
-|userId|Integer|not null|The identifier of the user who owns the preset scenario|default|Foreign Key to User.id| 
+|user_id|String|not null|The identifier of the user who owns the preset scenario|default|Foreign Key to User.id| 
 
 
 
-![Entity Relationship Diagram](uploads/PWP_DIAGRAM_MODEL.jpg)
+![Entity Relationship Diagram](uploads/PWP_DIAGRAM_MODEL_N.jpg)
 Fig 1: Entity Relationship Diagram
 
 ---
@@ -190,6 +194,6 @@ Fig 1: Entity Relationship Diagram
 |:------: |:----------:|:----------------:|
 |Worked on Database Design|Ibrahim Odetunde|2hrs| 
 |Worked on Database Design and Diagram|Jessica Suárez|2hrs| 
-|||| 
+|Worked on Wiki to fix updates based on the new backend update|Ibrahim Odetunde|2hrs| 
 |||| 
 |||| 

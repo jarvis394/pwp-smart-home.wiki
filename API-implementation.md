@@ -56,11 +56,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented | Class name |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|:-----------:|
 | Authentication | /api/auth/ | Handles user authentication which includes user registration, user login, logout, generating authentication and refresh tokens | <ul><li>POST <code>/api/auth/register</code><li> POST <code>/api/auth/login</code> <li> GET <code>/api/auth/refresh</code><li> GET <code>/api/auth/logout</code> </ul> | Yes | AuthController |
-| User | /api/user/ | Handles User profile, and updates to user information and Avatar | <ul><li>GET <code>/api/user/</code><li> POST <code>/api/user/update</code> <li> POST <code>/api/user/uploadAvatar</code></ul> | Yes | UserController |
-| Apartment | /api/apartments/ | Handles the management of user apartments such as creating, updating, deleting and listing apartments | <ul><li>GET, POST <code>/api/apartments</code><li> GET, PUT, DELETE <code>/api/apartments/{id}</code> </ul> | Yes | ApartmentsController |
-| Rooms | /api/rooms/ | Handles the management of rooms in an apartments such as creating, updating, deleting and listing rooms | <ul><li>GET <code>/api/rooms/apartment/{apartmentId}</code><li> GET, PUT, DELETE <code>/api/rooms/{id}</code><li> POST <code>/api/rooms</code> </ul> | Yes | RoomsController |
-| Devices | /api/devices | Handles the management of devices in an room such as creating, updating, deleting, listing and toggling devices on and off | <ul><li>POST <code>/api/devices/add</code><li> GET <code>/api/devices</code><li> GET <code>/api/devices/favorites</code><li> GET <code>/api/devices/{id}/favorite</code><li> GET <code>/api/devices/{id}/onOff/toggle</code><li> GET <code>/api/devices/{id}/delete</code> </ul> | Yes | DevicesController |
-| Scenarios | /api/scenarios | Handles device scenario operations such as listing, creating, updating and deleting device scenerios | <ul><li>GET, POST <code>/api/scenarios</code><li> GET, PUT, DELETE <code>/api/scenarios/{id}</code><li> GET <code>/api/scenarios/{id}/toggle</code> </ul> | Yes | ScenariosController |
+| User | /api/user/ | Handles User profile, and updates to user information and Avatar | <ul><li>GET, PUT <code>/api/user/{user_id}</code><li> POST, PUT, DELETE <code>/api/user/{user_id}/avatar</code></ul> | Yes | UserController |
+| Apartment | /api/apartments/ | Handles the management of user apartments such as creating, updating, deleting and listing apartments | <ul><li>GET, POST <code>/api/user/{user_id}/apartments</code><li> GET, PUT, DELETE <code>/api/user/{user_id}/apartments/{apartment_id}</code> </ul> | Yes | ApartmentsController |
+| Rooms | /api/rooms/ | Handles the management of rooms in an apartments such as creating, updating, deleting and listing rooms | <ul><li>GET <code>/api/user/user_id/rooms/?apartment={apartment_id}&location={city}</code>. Note that apartment_id and city are filters and optional<li> GET, PUT, DELETE <code>/api/user/{user_id}/rooms/{room_id}</code></ul> | Yes | RoomsController |
+| Devices | /api/devices | Handles the management of devices in an room such as creating, updating, deleting, listing and toggling devices on and off | <ul><li>GET <code>/api/user/{user_id}/devices/?room={room_id}</code>. Note that room_id is a filter and is optional<li> POST <code>/api/user/{user_id}/devices</code><li> GET, PUT, DELETE <code>/api/user/{user_id}/devices/{device_id}</code><li> GET <code>/api/user/{user_id}/favorites/</code><li> PUT <code>/api/user/{user_id}/devices/{device_id}/favorite</code><li> PUT <code>/api/user/{user_id}/devices/{device_id}/state?toggle=on\off</code> </ul> | Yes | DevicesController |
+| Scenarios | /api/scenarios | Handles device scenario operations such as listing, creating, updating and deleting device scenerios | <ul><li>GET, POST <code>/api/user/{user_id}/scenarios</code><li> GET, PUT, DELETE <code>/api/user/{user_id}/scenarios/{scenario_id}</code><li> PUT <code>/api/user/{user_id}/scenarios/{scenario_id}/state?active=true\false</code> </ul> | Yes | ScenariosController |
 ---
 
 ## Basic implementation
@@ -154,12 +154,15 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 ---
 
 The Smart Home API meets the following REST principles:
-<ul>
-<li> <strong>Addressability:</strong> Each of the resources in the smart home API is exposed using its URI making each resource addressable. Although, due to user privacy and the nature of the system, the URI can not be directly acessed without a JSON Web Token (JWT), hence a client will need to access the unique URI along with the access token in the header.<br/><br/>For Example: The Authentication Resource(<code>/api/auth</code>) Sending a POST method to the URI<code>/api/auth/register</code> creates a user account and generates an access token for the user to authenticate them while using the Smart API and a refresh token to get new access token when the previously generated access token expires. <br/><br/>Similarly, with the apartment resource <code>/api/apartments</code>, sending a GET method to the URI along with the access token displays all apartments and sending a POST method with access token creates a new apartment</li><br/>
-<li><strong>Uniform Interface:</strong> The Smart Home API uses the standard uniform interface  provided by HTTP to act over all the resources. The resources use the same methods with the same meanings. <br/><br/>These are: <br/>GET: retrieve resources<br/>POST: Create resources<br/>PUT: Update resources<br/>DELETE: Remove resources.<br/><br/>For Example: GET <code>/api/devices</code> retrieves a list of user device, POST <code>/api/devices/add</code> Create a new device, PUT or DELETE method for <code>/api/scenarios/{id}</code> updates or deletes a scenario with replacing <code>{id}</code> with the scenario id </li><br/>
-<li><strong>Statelessness:</strong> The Smart Home API is stateless because every HTTP request happens in complete isolation. Authentication is handled by the JWT token in each request, the server validates this token and the request is processed independently. The server does not store any session data neither cookie at any stage.</li><br/>
-<li><strong>Connectedness:</strong> The resources are connected by relations, for example, the system reflects heirarchichal relationship between users and their smart home entities. apartment resource is connected to the room resource, room is connected to device resource and device resource is connected to scenarios resource which are all associated with a specific authenticated user. <br/><br/>For instance GET <code>/api/rooms/apartment/{apartmentId}</code> shows connectivity by enabling users to view all the rooms in an apartment. The resources lacks hypermedia part because it is outside the scope of this project. </li>
-</ul>
+
+* **Addressability:** Each of the resources in the smart home API is exposed using its URI making each resource addressable. Although, due to user privacy and the nature of the system, the URI can not be directly acessed without a JSON Web Token (JWT), hence a client will need to access the unique URI along with the access token in the header.<br/><br/>For Example: The Authentication Resource(<code>/api/auth</code>). Sending a POST method to the URI<code>/api/auth/register</code> creates a user account and generates an access token for the user to authenticate them while using the Smart API and a refresh token to get new access token when the previously generated access token expires. <br/><br/>Similarly, with the apartment resource <code>/api/user/{user_id}/apartments</code>, sending a GET method to the URI along with the access token displays all apartments of a user and sending a POST method with access token creates a new apartment<br/>
+
+* **Uniform Interface:**The Smart Home API uses the standard uniform interface  provided by HTTP to act over all the resources. The resources use the same methods with the same meanings. <br/><br/>These are: <br/>GET: retrieve resources<br/>POST: Create resources<br/>PUT: Update resources<br/>DELETE: Remove resources.<br/><br/>For Example: GET <code>/api/user/{user_id}/devices</code> retrieves a list of devices owned by user_id, sending a POST method to the same URI creates a new device. Sending PUT or DELETE method to the URI <code>/api/user/{user_id}/devices/{device_id}</code> updates or deletes a device respectively.<br/>
+
+* **Statelessness:** The Smart Home API is stateless because every HTTP request happens in complete isolation. Although, due to the security nature of the system, there is a need for Authentications which is handled by the JWT token in each request, the server validates this token and the request is processed independently. The server does not store any session data neither cookie at any stage since user_id is included in the URI to execute direct call.<br/>
+
+* **Connectedness:** The resources are connected by relations, for example, the system reflects heirarchichal relationship between users and their smart home entities. apartment resource is connected to the room resource, room is connected to device resource and device resource is connected to scenarios resource which are all associated with a specific authenticated user. <br/><br/>For instance GET <code>/api/user/{user_id}/rooms/?apartment={apartment_id}</code> shows connectivity by enabling users to view all the rooms in an apartment. The resources lacks hypermedia part because it is outside the scope of this project. 
+
 
 ---
 
@@ -188,7 +191,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-The Smart Home API does not make use of URL converters specifically because all the "ID" (Identifiers) that are used in the system are treated as string and not integer therefore no explicit numeric URL convereters were necessary.
+The Smart Home API does not make use of URL converters specifically because all the "UUID" (Identifiers) that are used in the system are treated as string and not integer therefore no explicit numeric URL converters were necessary.
 
 ---
 
@@ -239,7 +242,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-This application implements JWT (JSON Web Token) based authentication, which requires all endpoints to have a valid token in the authorization header. This is obtained when a user logs in using *"/api/auth/login"* . The token encodes the user's ID and email address, and then expires after a certain period. A refresh token is implemented to allow user to get new access tokens without logging in again. All of the application endpoints for Apartments, Rooms, Scenarios and Devices implement JwtAuthGuard, which enforces that only authenticated users can access or modify these resources. In the case of */api/apartments*, an owner obtains a list of the apartments that they own. For  deleting an apartment, as seen in */api/apartments/{id}*, this option is restricted only to the owner of said apartment. Authentication endpoints are of public access by design, as they are used to obtain credentials to access the application.
+This application implements JWT (JSON Web Token) based authentication, which requires all endpoints to have a valid token in the authorization header. This is obtained when a user logs in using *"/api/auth/login"* . The token encodes the user's ID and email address, and then expires after a certain period. A refresh token is implemented to allow user to get new access tokens without logging in again. All of the application endpoints for Apartments, Rooms, Scenarios and Devices implement JwtAuthGuard, which enforces that only authenticated users can access or modify these resources. In the case of */api/user/{user_id}/apartments*, an owner obtains a list of the apartments that they own. For  deleting an apartment, as seen in */api/user/{user_id}/apartments/{id}*, this option is restricted only to the owner of said apartment. Authentication endpoints are of public access by design, as they are used to obtain credentials to access the application.
 
 ---
 
@@ -257,6 +260,7 @@ This application implements JWT (JSON Web Token) based authentication, which req
 |Worked on Wiki & part of the API testing|Ibrahim Odetunde|4hrs| 
 |Implemented caching and fixed some flaky tests|Vladislav Ekushev|6hrs| 
 |Worked on part of the module / endpoint and implemented tests before caching|Jessica Suarez|6 hrs| 
+|Worked on Wiki to fix updates based on the new backend update|Ibrahim Odetunde|4hrs| 
 |||| 
 
 

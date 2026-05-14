@@ -66,7 +66,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 ---
 
 
-With future work, Internet of things can be integrated. The use of sensors to automate things instead of manuually setting up scenarios. For example, the temperature ouutside is -5 degree, a sensor sends this reading to the app and it atomatically increases the heat level in the apartment. 
+With future work, Internet of things can be integrated. The use of sensors to automate things instead of manually setting up scenarios. For example, the temperature outside is -5 degree, a sensor sends this reading to the app and it atomatically increases the heat level in the apartment. 
 
 In summary, integrating internet of things will move this project to the next level :-)
 
@@ -113,7 +113,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 The main difficulties I encountered has to do with the programming language selected by the group. I never had prior experience with Node.js. I've had with Python and would have preffered going with python. 
 
-This project work requires a lot of dependencies unlike with python where all you need is to install the required packages and viola, everything runs and work fine in your local machine. With this, it's a lot of process getting it to run on your machine and might not be simple to setup for people that does not have technical abilities. Hence, the need for an indept installation guideline is
+This project work requires a lot of dependencies unlike with python where all you need is to install the required packages and viola, everything runs and works fine on your local machine. With this, it's a lot of process getting it to run on your machine and might not be simple to setup for people that does not have the technical abilities. Hence, the need for an indept installation guideline.
 
 Additionally, maybe we should have kept the project simple and not include some resources since it is a course project? More resources requires more time to develop and test 
 
@@ -135,7 +135,14 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-The exercises really helped with the project work, general knowledge and good practices of programmable web projects. What could be changed? Sincerely, the points allocated to being physically present at the lab for the exercises. What happens if you understand the materials and not need to be physically present at the lab? Then you have two choices, either go to the lab to do nothing so as to get the extra point or suffer not getting any point because you understand what was explained on lovelace exercise page giving the fact that a single point can change your final grade from a previous grade to the next grade.
+The exercises really helped with the project work, general knowledge and good practices of programmable web projects (development of RESTful API). 
+
+What could be changed? Sincerely, the points allocated to being physically present at the lab for the exercises. What happens if you understand the materials and not need to be physically present at the lab? Then you have two choices, either go to the lab to do nothing so as to get the extra point or suffer not getting any point because you understand what was explained on lovelace exercise page, giving the fact that a single point can change the shape of your final grade.
+
+**Suggestion:** Maybe give two options for the 4 points (exercise attendance)? For example in the CyberSecurity II course, lecture is mandatory but if you are not in the lecture, you have to write an Exam in exams.oulu.fi to complement that. But in our case, since the 4 points is just extra points (optional), maybe we have two options?
+
+Option 1: Be present at the 4 exercise labs
+Option 2: Do an extra individual task to get the point? 
 
 
 ---
