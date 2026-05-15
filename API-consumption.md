@@ -185,9 +185,11 @@ The goals of the service includes:
 * To act as an independent observer that can be started and stopped without affecting the main API
 
 **Why have this as a separate service and not included in the main API?**
+
 Writing logs synchronously inside the API service on every device operation will add latency to every request. Also, to make sure the API remain stateless, it is better to have the persistent event log as a separate service.
 
 **How Device Activity Monitor interacts with the API**
+
 The device activity monitor does not directly interract with the client and does not make any calls to the API. Instead, it runs in background passively listening on a dedicated RabbitMWQ queue `auxiliary_queue` for events emitted by the devices microservice whenever a device operation occurs. The service is purely event-driven consumer and is fuully separated from the rest of the system.
 
 ---
