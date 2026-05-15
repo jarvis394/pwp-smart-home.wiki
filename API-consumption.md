@@ -177,8 +177,18 @@ You must provide a description of the service. You must clarify which are the go
 </details>
 
 ---
+The implemented Auxiliary service is a **Device Activity Monitor**.  It is a standalone auxiliary service that runs with the smart home platform  to obbservce and record device related activity acrosee the system in real time.
 
-:pencil2: *Write your description here*
+The goals of the service includes:
+* To provide a system-level audit of all device operations for debugging purpose, platform monitoring and security
+* To separate event logging from the main API so that the API can remain stateless
+* To act as an independent observer that can be started and stopped without affecting the main API
+
+**Why have this as a separate service and not included in the main API?**
+Writing logs synchronously inside the API service on every device operation will add latency to every request. Also, to make sure the API remain stateless, it is better to have the persistent event log as a separate service.
+
+**How Device Activity Monitor interacts with the API**
+The device activity monitor does not directly interract with the client and does not make any calls to the API. Instead, it runs in background passively listening on a dedicated RabbitMWQ queue `auxiliary_queue` for events emitted by the devices microservice whenever a device operation occurs. The service is purely event-driven consumer and is fuully separated from the rest of the system.
 
 ---
 
@@ -198,7 +208,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+![Auxiliary service diagram](uploads//auuxiliary.png)
 
 ---
 ## Auxiliary service implementation
@@ -248,7 +258,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+|Worked on Auxiliary service with Jess|Ibrahim Odetunde|6hrs| 
 |||| 
 |||| 
 |||| 

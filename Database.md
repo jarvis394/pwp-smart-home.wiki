@@ -194,6 +194,6 @@ Fig 1: Entity Relationship Diagram
 |:------: |:----------:|:----------------:|
 |Worked on Database Design|Ibrahim Odetunde|2hrs| 
 |Worked on Database Design and Diagram|Jessica Suárez|2hrs| 
-|Worked on Wiki to fix updates based on the new backend update|Ibrahim Odetunde|2hrs| 
+|Worked on Wiki to fix updates based on the new backend update|Ibrahim Odetunde|3hrs| 
 |||| 
 |||| 
