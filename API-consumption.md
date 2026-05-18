@@ -328,7 +328,4 @@ Provide a diagram that shows how the service communicates with other parts in th
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |Worked on Auxiliary service with Jess|Ibrahim Odetunde|6hrs| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Client implementation and fixes for API|Vladislav Ekushev|24hrs| 
