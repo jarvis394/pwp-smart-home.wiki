@@ -61,6 +61,13 @@ You must provide a description of the application. You must clarify which are th
 ---
 :pencil2: *Write here your application description*
 
+The **Smart Home** app is a web-based client for managing smart home devices through a RESTful API. The primary goal of the application is to provide a user-friendly interface to control and monitor smart devices in multiple rooms/homes. Devices include smart bulbs, sensors, and cameras.
+
+Users will find this application useful for its convenience, open-source and privacy-focused nature. Instead of relying on apps like Google or Xiaomi Home (don't be evil!), users can manage their entire smart home from a single, unified self-hosted dashboard. The app allows users to create automations, organize devices into rooms and favorites and also monitor their home environment remotely.
+
+The implemented client uses almost all of the API functionality, except for rooms deletion and some other small features (like reordering devices on a dashboard). The most best implemented device is a smart light bulb – you can control brightness, color temperature and on/off state.
+
+
 ---
 
 ### Functional requirements
@@ -79,8 +86,61 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
+```mermaid
+flowchart LR
+    User(("🏠 User"))
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+    subgraph Auth["Authentication"]
+        UC1["Register <br> <small>POST /api/auth/register</small>"]
+        UC2["Login <br> <small>POST /api/auth/login</small>"]
+        UC3["Logout <br> <small>GET /api/auth/logout</small>"]
+    end
+
+    subgraph Profile["User profile"]
+        UC4["Update profile <br> <small>PUT /api/user/{user_id}</small>"]
+        UC5["Delete account <br> <small>DELETE /api/user/{user_id}</small>"]
+        UC6["Upload / Update avatar <br> <small>PUT /api/user/{user_id}/avatar</small>"]
+    end
+
+    subgraph Devices["Device management"]
+        UC7["List devices <br> <small>GET /api/user/{user_id}/devices</small>"]
+        UC8["Add device <br> <small>POST /api/user/{user_id}/devices</small>"]
+        UC9["Update device <br> <small>PUT /api/user/{user_id}/devices/{device_id}</small>"]
+        UC10["Delete device <br> <small>DELETE /api/user/{user_id}/devices/{device_id}</small>"]
+        UC11["Control device state <br> <small>PUT /api/user/{user_id}/devices/{device_id}/state</small>"]
+        UC12["Toggle Favorite <br> <small>PUT /api/user/{user_id}/devices/{device_id}/favorite</small>"]
+        UC13["View Favorite Devices <br> <small>GET /api/user/{user_id}/favorites</small>"]
+    end
+
+    subgraph Apartments["Apartment management"]
+        UC14["List apartments <br> <small>GET /api/user/{user_id}/apartments</small>"]
+        UC15["View apartment <br> <small>GET /api/user/{user_id}/apartments/{apartment_id}</small>"]
+        UC16["Create apartment <br> <small>POST /api/user/{user_id}/apartments</small>"]
+        UC17["Update apartment <br> <small>PUT /api/user/{user_id}/apartments/{apartment_id}</small>"]
+        UC18["Delete apartment <br> <small>DELETE /api/user/{user_id}/apartments/{apartment_id}</small>"]
+    end
+
+    subgraph Rooms["Room management"]
+        UC19["List rooms <br> <small>GET /api/user/{user_id}/rooms</small>"]
+        UC20["Create room <br> <small>POST /api/user/{user_id}/rooms</small>"]
+    end
+
+    subgraph Scenarios["Scenario management"]
+        UC21["List scenarios <br> <small>GET /api/user/{user_id}/scenarios</small>"]
+        UC22["View scenario <br> <small>GET /api/user/{user_id}/scenarios/{scenario_id}</small>"]
+        UC23["Create scenario <br> <small>POST /api/user/{user_id}/scenarios</small>"]
+        UC24["Update scenario <br> <small>PUT /api/user/{user_id}/scenarios/{scenario_id}</small>"]
+        UC25["Delete scenario <br> <small>DELETE /api/user/{user_id}/scenarios/{scenario_id}</small>"]
+        UC26["Toggle scenario active state <br> <small>PUT /api/user/{user_id}/scenarios/{scenario_id}/state</small>"]
+    end
+
+    User --- UC1 & UC2 & UC3
+    User --- UC4 & UC5 & UC6
+    User --- UC7 & UC8 & UC9 & UC10 & UC11 & UC12 & UC13
+    User --- UC14 & UC15 & UC16 & UC17 & UC18
+    User --- UC19 & UC20
+    User --- UC21 & UC22 & UC23 & UC24 & UC25 & UC26
+```
 
 ---
 
@@ -101,7 +161,9 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+See Figma file here: https://www.figma.com/design/MvGjORWrJuM69ohxR0XKdo/PWP-Smart-Home
+
+![Figma mockups](uploads/figma.png)
 
 ---
 
@@ -121,7 +183,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Add your diagrams here*
+![Flow](uploads/flow.png)
 
 ## Client implementation
 
@@ -154,7 +216,12 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+Preview of the client:
+
+<div style="display: flex; gap: 16px;">
+  <img src="uploads/screenshot1.png" alt="Screenshot 1" style="width: 200px;" />
+  <img src="uploads/screenshot2.png" alt="Screenshot 2" style="width: 200px;" />
+</div>
 
 ---
 
