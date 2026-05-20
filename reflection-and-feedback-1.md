@@ -46,7 +46,6 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ---
 
 
-
 Ibrahim Odetunde
 
 ---
@@ -70,6 +69,9 @@ With future work, Internet of things can be integrated. The use of sensors to au
 
 In summary, integrating internet of things will move this project to the next level :-)
 
+**EDIT:**
+* developing an auxiliary service to automate scenerio events running independently. For example, when you activate scenario, the auxiliary service sees the scenerio is activated then, it performs device operation to update the current capability of the device based on the scenario. 
+
 ---
 
 ## Lessons learnt
@@ -87,10 +89,17 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
+### From the project
 * Try to work to the strength of each team member. 
 * Reduce the number of dependencies the API uses. Keep things simple
 * Go with the option of meeting with the teachers after each deadline rather than mid and final meeting. Gives enough time to correct past mistakes rather than do a single mid meeting and you have a lot of  fixes to do.
+
+**EDIT**
+### From the course
+* Development of Web APIs following the best industry standards
+* Improving the code quality of projects after the exposure to some bad coding practices reported during the exercises
+* Proper documentation of Web projects
+* The use of server side caching to reduce latency
 
 ---
 
@@ -138,11 +147,6 @@ Make sincere comments about the course. How this course could be improved? What 
 The exercises really helped with the project work, general knowledge and good practices of programmable web projects (development of RESTful API). 
 
 What could be changed? Sincerely, the points allocated to being physically present at the lab for the exercises. What happens if you understand the materials and not need to be physically present at the lab? Then you have two choices, either go to the lab to do nothing so as to get the extra point or suffer not getting any point because you understand what was explained on lovelace exercise page, giving the fact that a single point can change the shape of your final grade.
-
-**Suggestion:** Maybe give two options for the 4 points (exercise attendance)? For example in the CyberSecurity II course, lecture is mandatory but if you are not in the lecture, you have to write an Exam in exams.oulu.fi to complement that. But in our case, since the 4 points is just extra points (optional), maybe we have two options?
-
-Option 1: Be present at the 4 exercise labs
-Option 2: Do an extra individual task to get the point? 
 
 
 ---

@@ -232,8 +232,8 @@ The official Homey Web App (https://my.homey.app) is an example of clients that 
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
+* Gemini was used to generate a name (NightWatch) for the service use case
+* No AI was used in the other sections.
 ---
 
 

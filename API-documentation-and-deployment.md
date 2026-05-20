@@ -172,7 +172,7 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+No AI was used during this deliverable
 
 ---
 

@@ -320,7 +320,8 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+* Gemini was used as coding assistant and debugging errors during development
+* No AI was used for Wiki
 
 ---
 
